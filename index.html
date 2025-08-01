@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q4 Financial Projections</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Link to your new stylesheet -->
+    <link rel="stylesheet" href="style.css">
+	<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#111827">
+</head>
+<body class="bg-gray-100">
+
+    <div class="table-container">
+        <div class="header-title flex justify-between items-center">
+            <div>
+                <h1 class="text-xl font-bold text-gray-800">Q4 Financial Projections</h1>
+                <p class="text-sm text-gray-500">CONFIDENTIAL - FOR INTERNAL USE ONLY</p>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button id="mute-button" class="text-sm p-2 bg-gray-200 rounded">Mute</button>
+                <button id="save-button" class="text-sm p-2 bg-blue-200 rounded">Save</button>
+                <button id="reset-button" class="text-sm p-2 bg-red-200 rounded">Reset Save</button>
+            </div>
+        </div>
+        
+        <div class="p-4 bg-white border-b border-gray-200 flex justify-between items-center">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-900" id="money-display">$0.00</h2>
+                <p class="text-xs text-gray-500">Total Liquid Assets</p>
+            </div>
+            <div id="prestige-info" class="text-right">
+                <h3 class="text-lg font-bold text-amber-500">0 Synergy Points</h3>
+                <p class="text-xs text-gray-500">Total Profit Bonus: +0%</p>
+            </div>
+        </div>
+
+        <table id="game-table">
+             <thead>
+                <tr><th>Venture</th><th>Quantity</th><th>Profit / Unit</th><th style="width: 25%;">Cycle Progress</th><th>Time</th><th>Manager</th><th>Acquire Unit</th></tr>
+            </thead>
+            <tbody id="venture-table-body"></tbody>
+        </table>
+
+        <div class="mt-4">
+            <table id="upgrade-table" class="upgrade-table">
+                <thead>
+                    <tr><th colspan="4">Global Synergies (R&D)</th></tr>
+                    <tr><th>Upgrade</th><th>Current Effect</th><th>Next Level Effect</th><th>Acquire Upgrade</th></tr>
+                </thead>
+                <tbody id="upgrade-table-body"></tbody>
+            </table>
+        </div>
+
+        <div id="prestige-section" class="prestige-section mt-4">
+            <h2 class="text-2xl font-bold">Corporate HQ</h2>
+            <p class="text-sm text-gray-400 mb-4">Liquidate all assets to gain Synergy Points and boost future profits.</p>
+            <button id="prestige-button" class="prestige-button disabled">Requires $10.00T to Liquidate</button>
+        </div>
+    </div>
+
+    <div id="offline-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h2 class="text-2xl font-bold mb-2">Welcome Back!</h2>
+            <p class="mb-4">While you were away, your corporation earned:</p>
+            <p id="offline-earnings" class="text-3xl font-bold text-green-600 mb-6">$0.00</p>
+            <button id="close-modal-button" class="p-2 bg-blue-500 text-white rounded">Continue</button>
+        </div>
+    </div>
+
+    <!-- Audio library for sound effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+    <!-- Link to your new JavaScript file. 'defer' is important! -->
+    <script src="game.js" defer></script>
+	<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/service-worker.js')
+        .then(registration => {
+          console.log('ServiceWorker registration successful with scope: ', registration.scope);
+        })
+        .catch(err => {
+          console.log('ServiceWorker registration failed: ', err);
+        });
+    });
+  }
+</script>
+</body>
+</html>

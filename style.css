@@ -1,0 +1,52 @@
+body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+    background-color: #f3f4f6;
+}
+.table-container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    background-color: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+    border: 1px solid #e5e7eb;
+    padding: 0.75rem;
+    text-align: left;
+    vertical-align: middle;
+    font-size: 0.875rem;
+}
+th {
+    background-color: #f9fafb;
+    font-weight: 600;
+    color: #374151;
+}
+.progress-bar-container { width: 100%; background-color: #e5e7eb; border-radius: 4px; height: 20px; overflow: hidden; position: relative; }
+.progress-bar { width: 0%; height: 100%; background-color: #4ade80; transition: width 0.1s linear; }
+.progress-bar-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 0.75rem; font-weight: 600; color: #1f2937; mix-blend-mode: screen; }
+.buy-button { cursor: pointer; background-color: #fff; border: 1px solid #d1d5db; border-radius: 4px; padding: 0.5rem 1rem; text-align: center; transition: background-color 0.2s, transform 0.1s; user-select: none; }
+.buy-button:hover { background-color: #f0f0f0; }
+.buy-button:active { transform: scale(0.95); }
+.buy-button.disabled { cursor: not-allowed; background-color: #f9fafb; color: #9ca3af; border-color: #e5e7eb; }
+.manager-cell.unlocked { color: #16a34a; font-weight: 600; font-style: normal; }
+.header-title { padding: 1rem 1.5rem; background-color: #fff; border-bottom: 1px solid #d1d5db; }
+.timer-cell.boosted { color: #16a34a; font-weight: bold; }
+.upgrade-table th { background-color: #eef2ff; color: #312e81; }
+.prestige-section { background-color: #111827; color: #f9fafb; padding: 1.5rem; border-top: 4px solid #f59e0b; }
+.prestige-button { background-color: #f59e0b; color: #111827; font-weight: bold; padding: 0.75rem 1.5rem; border-radius: 6px; cursor: pointer; transition: background-color 0.2s; }
+.prestige-button:hover { background-color: #fbbd23; }
+.prestige-button.disabled { background-color: #4b5563; color: #9ca3af; cursor: not-allowed; }
+
+/* Polish Styles */
+@keyframes flash-success { 0% { background-color: #dcfce7; } 100% { background-color: transparent; } }
+.flash-success { animation: flash-success 1s ease-out; }
+@keyframes money-increase { 0% { color: #16a34a; transform: scale(1.1); } 100% { color: #1f2937; transform: scale(1); } }
+.money-increase { animation: money-increase 0.5s ease-out; }
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+.modal-content { background: white; padding: 2rem; border-radius: 8px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
